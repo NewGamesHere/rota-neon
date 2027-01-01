@@ -35,10 +35,10 @@ const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 let scene,camera,renderer,clock,gun,ready=false,started=false,paused=true,over=false;
 let yaw=0,pitch=0,hp=100,round=1,time=45,coins=0,kills=0,ammo=10,reserve=20,reloadBusy=false,fireHeld=false,fireCd=0,spawnCd=0,damageCd=0,msgMs=0;
 const WEAPONS={pistol:{name:'PISTOLA',mag:10,damage:24,rate:.25,price:0,pack:10,packPrice:50,packLabel:'+10'},m4:{name:'M4A1',mag:50,damage:34,rate:.105,price:1250,pack:50,packPrice:250,packLabel:'+50'},shotgun:{name:'ESPINGARDA',mag:8,damage:46,rate:.78,price:900,pack:16,packPrice:180,packLabel:'+16'},smg:{name:'SMG',mag:30,damage:16,rate:.075,price:800,pack:60,packPrice:210,packLabel:'+60'},sniper:{name:'SNIPER',mag:5,damage:115,rate:1.05,price:1800,pack:10,packPrice:300,packLabel:'+10'}};
+let savedData={};try{savedData=JSON.parse(localStorage.getItem('noiteMortaSave')||'{}')}catch(e){}
 let owned=Array.isArray(savedData.owned)?savedData.owned:['pistol'];if(!owned.includes('pistol'))owned.unshift('pistol');let ammoByWeapon=savedData.ammoByWeapon&&typeof savedData.ammoByWeapon==='object'?savedData.ammoByWeapon:{};let currentWeapon=savedData.currentWeapon&&owned.includes(savedData.currentWeapon)?savedData.currentWeapon:'pistol';
 let mx=0,my=0,stickId=null,lookId=null,lx=0,ly=0,quality=1,slowFps=0,last=0,roundEnding=false;
 const MAX=18,enemies=[],particles=[];
-let savedData={};try{savedData=JSON.parse(localStorage.getItem('noiteMortaSave')||'{}')}catch(e){}
 let best=savedData.bestRound||1;coins=savedData.coins||0;
 const mat=(c,em=0)=>new THREE.MeshStandardMaterial({color:c,roughness:.9,emissive:em?c:0,emissiveIntensity:em});
 function box(p,w,h,d,m,x=0,y=0,z=0){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o}
